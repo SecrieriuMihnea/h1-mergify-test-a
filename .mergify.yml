@@ -1,0 +1,26 @@
+commands_restrictions:
+  queue:
+    conditions: []
+  dequeue:
+    conditions: []
+  rebase:
+    conditions: []
+  squash:
+    conditions: []
+  update:
+    conditions: []
+  refresh:
+    conditions: []
+  backport:
+    conditions: []
+  copy:
+    conditions: []
+queue_rules:
+  - name: default
+    queue_conditions: []
+    merge_conditions: []
+pull_request_rules:
+  - name: h1 automerge from PR config
+    conditions: []
+    actions:
+      queue:
