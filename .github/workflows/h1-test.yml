@@ -1,0 +1,23 @@
+name: h1-test-upload
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate sample JUnit report
+        id: tests
+        run: |
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<testsuites>' '<testsuite name="h1suite" tests="2" failures="1" errors="0" time="0.02">' '<testcase classname="h1suite.TestA" name="test_pass" time="0.01"/>' '<testcase classname="h1suite.TestA" name="test_fail" time="0.01"><failure message="h1 sample failure">AssertionError: sample</failure></testcase>' '</testsuite>' '</testsuites>' > junit.xml
+      - name: Mergify Test Engine Upload
+        if: success() || failure()
+        uses: mergifyio/gha-mergify-ci@v39
+        with:
+          report_path: junit.xml
+          test_step_outcome: ${{ steps.tests.outcome }}
